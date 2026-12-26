@@ -1,60 +1,29 @@
-# Fake News Detection System
+[Python projects](https://github.com/satyamkumar68/satyamkumar68/blob/main/LEARNING.md) &nbsp; / &nbsp; Machine learning
 
-This project is a web-based application that detects fake news articles using Machine Learning (ML) and provides simulated real-time verification.
+# News Classification Demo
 
-## 🚀 Features
+Explore how TF-IDF features feed a linear classifier in a Flask app. The [training script](model.py) uses **eight synthetic examples**. Predictions illustrate classification and cannot establish whether an article is true.
 
-*   **Machine Learning Detection**: Uses a `PassiveAggressiveClassifier` trained on news data to classify text as `REAL` or `FAKE`.
-*   **Real-time Verification (Simulated)**: Attempts to cross-reference the news headline with web search results (DuckDuckGo).
-    *   *Note: In environments where live search is restricted, this feature falls back to a simulation mode to demonstrate the UI.*
-*   **Web Interface**: Clean and responsive user interface built with HTML, CSS, and JavaScript.
-*   **API**: RESTful API endpoint (`/predict`) for programmatic access.
+## How the demo works
 
-## 🛠️ Tech Stack
+| Step | Implementation |
+| --- | --- |
+| Train | [model.py](model.py) splits the synthetic examples, fits a vectorizer and trains a Passive Aggressive classifier. |
+| Predict | [app.py](app.py) applies the fitted model to submitted text. |
+| Search | The app attempts an external search and can display simulated fallback results. Simulated results provide no independent evidence. |
 
-*   **Backend**: Python, Flask
-*   **Machine Learning**: scikit-learn, pandas, numpy
-*   **Search Integration**: duckduckgo-search
-*   **Frontend**: HTML5, CSS3, JavaScript (Fetch API)
+## Run locally
 
-## 📦 Installation
+In a fresh Python environment, run the following from the repository root. Regenerate the model artifacts from the included source before starting the app.
 
-1.  **Clone the repository** (if applicable) or download the source code.
-2.  **Navigate to the project directory**:
-    ```bash
-    cd "Fake news detection"
-    ```
-3.  **Install dependencies**:
-    ```bash
-    pip install -r requirements.txt
-    ```
+```sh
+python -m pip install -r requirements.txt
+python model.py
+python app.py
+```
 
-## ▶️ Usage
+Open [the local Flask application](http://127.0.0.1:5000). Try two fictional headlines that differ by one word. Avoid private inputs because the app may send search queries externally. Keep debug mode local.
 
-1.  **Train the Model** (First time run):
-    This generates the `model.pkl` and `vectorizer.pkl` files.
-    ```bash
-    python model.py
-    ```
+## What to investigate next
 
-2.  **Start the Server**:
-    ```bash
-    python app.py
-    ```
-    The application will run at `http://127.0.0.1:5000`.
-
-3.  **Test the Application**:
-    *   Open your browser and go to `http://127.0.0.1:5000`.
-    *   Paste a news article or headline into the text box.
-    *   Click **Predict**.
-    *   View the prediction (REAL/FAKE) and the verification sources.
-
-## 📂 Project Structure
-
-*   `app.py`: Main Flask application handling routes and logic.
-*   `model.py`: Script to train and save the ML model.
-*   `requirements.txt`: List of Python dependencies.
-*   `templates/index.html`: Main frontend HTML file.
-*   `static/style.css`: Stylesheet for the web interface.
-*   `static/script.js`: Client-side logic for API communication.
-*   `model.pkl` & `vectorizer.pkl`: Serialized ML model files (generated).
+Inspect which words affected the prediction. With so few examples, even a high score on a tiny test split says little about unseen articles. A meaningful evaluation needs a larger labeled dataset, held-out sources and a comparison with a simple baseline.
